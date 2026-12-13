@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local / cloud datasets & model outputs (never commit large binary artifacts)
+data/
+outputs/
+*.safetensors
+*.pt
+*.bin
+scratch/
+STOP
+
+# Notebooks & OS noise
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
