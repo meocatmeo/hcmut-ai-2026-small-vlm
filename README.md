@@ -6,7 +6,7 @@
 
 Khoa Khoa học và Kỹ thuật Máy tính · Trường Đại học Bách khoa – ĐHQG-HCM
 
-[Model](https://huggingface.co/ThutXiDauOngBeLac/r-f6e13ca4-final) · [Kết quả](#kết-quả) · [Phương pháp](#tổng-quan-giải-pháp) · [Cài đặt](#cài-đặt) · [Sử dụng](#sử-dụng)
+[Model](https://huggingface.co/ThutXiDauOngBeLac/r-f6e13ca4-final) · [Kết quả](#kết-quả) · [Phương pháp](#tổng-quan-giải-pháp) · [Cài đặt](#cài-đặt) · [Sử dụng](#sử-dụng) · [Giấy phép](#giấy-phép)
 
 </div>
 
@@ -20,7 +20,8 @@ Giải pháp fine-tune [`Qwen/Qwen3-VL-2B-Instruct`](https://huggingface.co/Qwen
 
 ## Điểm nổi bật
 
-- **Giải Nhất Chung kết** trên 5 gói đề, 500 ảnh tài liệu thuộc 5 nhóm ngành.
+- **Giải Nhất Chung kết** với **221.32 điểm** sau 3 gói đề, hơn đội hạng 2 **24.71 điểm**.
+- **Duy nhất hoàn thành 100/100 câu** của gói cuối trong giới hạn 40 phút, nhờ model nhỏ và suy luận nhanh.
 - **83.83 điểm vòng Chung khảo** (Part 2 đạt **92.95**) trên 500 câu chấm kín.
 - **Chỉ 2B tham số**, một model duy nhất cho cả hai dạng đề, không dùng kiến trúc ngoài Qwen3-VL.
 - **Triển khai gọn**: weights đã merge, tương thích vLLM và Transformers, suy luận deterministic.
@@ -37,14 +38,26 @@ Giải pháp fine-tune [`Qwen/Qwen3-VL-2B-Instruct`](https://huggingface.co/Qwen
 
 So khớp chuỗi dùng ANLS, chuỗi ngắn yêu cầu khớp tuyệt đối, nên mô hình phải đọc đúng từng dấu tiếng Việt.
 
-**Thể thức.** Vòng Chung khảo chấm trực tuyến 500 câu, chọn 4 đội vào Chung kết. Vòng Chung kết thi trực tiếp với 5 gói đề theo chủ đề (bán lẻ – hóa đơn; hành chính – pháp lý – nhân sự; y tế – giáo dục; tài chính – ngân hàng – tiện ích; logistics – vận tải – kỹ thuật), mỗi gói 100 ảnh; xếp hạng theo tổng điểm, hòa điểm xét tốc độ suy luận.
+**Thể thức.** Vòng Chung khảo chấm trực tuyến 500 câu, chọn 4 đội vào Chung kết. Vòng Chung kết thi trực tiếp trên 3 gói đề theo chủ đề (ví dụ bán lẻ – hóa đơn, hành chính – pháp lý – nhân sự, tài chính – ngân hàng), mỗi gói 100 ảnh gồm cả Part 1 và Part 2, thời gian chạy 40 phút mỗi gói; xếp hạng theo tổng điểm các gói.
 
 ## Kết quả
 
-| Vòng | Điểm tổng | Part 1 | Part 2 | Thứ hạng |
-| :--- | :---: | :---: | :---: | :---: |
-| Chung khảo (500 câu) | 83.83 | 70.15 | 92.95 | Top 4, vào Chung kết |
-| **Chung kết (5 gói × 100 ảnh)** | — | — | — | **Hạng 1** |
+### Chung kết
+
+| Hạng | Đội | Tổng điểm (3 gói) |
+| :---: | :--- | :---: |
+| **1** | **ĐờiTV (repo này)** | **221.32** |
+| 2 | NPT Team | 196.61 |
+| 3 | Claude auto fill | 193.21 |
+| 4 | ClaudeHelpMe | 165.06 |
+
+Ở gói đề cuối, giải pháp hoàn thành **100/100 câu** trong thời gian cho phép với **78.26 điểm**; ba đội còn lại hoàn thành 74, 72 và 58 câu.
+
+### Chung khảo
+
+| Điểm tổng | Part 1 | Part 2 | Kết quả |
+| :---: | :---: | :---: | :--- |
+| 83.83 | 70.15 | 92.95 | Top 4, vào Chung kết |
 
 ## Tổng quan giải pháp
 
@@ -187,6 +200,10 @@ python -m src.package_submission --artifact-dir outputs/merged --round chungket 
   howpublished = {\url{https://github.com/meocatmeo/smallvlm-hcmut-2026}}
 }
 ```
+
+## Giấy phép
+
+Phát hành theo giấy phép [MIT](LICENSE).
 
 ---
 
